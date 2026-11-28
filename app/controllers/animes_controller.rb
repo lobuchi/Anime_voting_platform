@@ -16,6 +16,14 @@ class AnimesController < ApplicationController
     @top_airing = KitsuService.top_airing_anime
   end
 
+  def random
+    anime = Anime.order(Arel.sql("RANDOM()")).first
+    if anime
+      redirect_to anime
+    else
+      redirect_to animes_path, alert: "There are no anime in the database yet!"
+    end
+  end
 
 
   def show

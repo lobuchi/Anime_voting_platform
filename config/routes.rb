@@ -13,7 +13,8 @@ Rails.application.routes.draw do
     resource  :watch_status, only: [:create, :update, :destroy]   # ← add this line
   end
 
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "/random", to: "animes#random", as: :random_anime
+get "up" => "rails/health#show", as: :rails_health_check
   get "/about",   to: "pages#about",   as: :about
   get "/privacy", to: "pages#privacy", as: :privacy
 
