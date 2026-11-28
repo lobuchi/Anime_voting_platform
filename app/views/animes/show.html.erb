@@ -14,7 +14,8 @@
 
     <div style="padding-top: 1rem; border-top: 1px solid #e5e7eb;">
       <h3 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 0.5rem; margin-top: 0;">Current Score</h3>
-      <div style="font-size: 1.5rem; font-weight: 700; color: #111827;"><%= @anime.score || 0 %></div>
+      <!-- NEW: Animated Score Counter -->
+      <div id="animated-score" data-target="<%= @anime.score || 0 %>" style="font-size: 1.5rem; font-weight: 700; color: #111827;"><%= @anime.score || 0 %></div>
     </div>
 
     <!-- Watch Status -->
@@ -93,12 +94,10 @@
           <%= @anime.airing_status_label %>
         </span>
 
-        <!-- Share Button -->
         <button onclick="copyLink(this)" style="background: none; border: 1px solid #d1d5db; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; cursor: pointer; color: #6b7280; display: flex; align-items: center; gap: 4px; transition: background 0.2s;" class="hover:bg-gray-100 dark:hover:bg-gray-700">
           🔗 Share
         </button>
 
-        <!-- NEW: Share on X (Twitter) Button -->
         <a href="https://twitter.com/intent/tweet?text=Check+out+<%= @anime.title %>+on+Anime+Tracker!&url=<%= request.original_url %>" target="_blank" rel="noopener noreferrer" style="background: none; border: 1px solid #d1d5db; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; cursor: pointer; color: #6b7280; display: flex; align-items: center; gap: 4px; text-decoration: none; transition: background 0.2s;" class="hover:bg-gray-100 dark:hover:bg-gray-700">
           𝕏 Post
         </a>
@@ -290,6 +289,21 @@
           el.style.backgroundColor = '#fef08a'; 
           setTimeout(() => el.style.backgroundColor = '', 2000);
         }, 100);
+      }
+    }
+
+    // NEW: Animated Score Counter Logic
+    const scoreEl = document.getElementById('animated-score');
+    if (scoreEl) {
+      const target = parseInt(scoreEl.getAttribute('data-target'));
+      if (target !== 0 && !isNaN(target)) {
+        let current = 0;
+        const step = target > 0 ? 1 : -1;
+        const timer = setInterval(() => {
+          current += step;
+          scoreEl.innerText = current;
+          if (current === target) clearInterval(timer);
+        }, 1000 / Math.abs(target));
       }
     }
   });
