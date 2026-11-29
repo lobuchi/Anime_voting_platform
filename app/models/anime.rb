@@ -4,10 +4,7 @@ class Anime < ApplicationRecord
   has_many :comments, dependent: :destroy
   has_many :watch_statuses, dependent: :destroy
 
-  # Virtual attribute for Base64 image upload
-  attr_accessor :image_file
-
-  # Enum for airing status (prefix prevents method name conflicts)
+  # Enum for airing status
   enum :airing_status, {
     airing:    "airing",
     completed: "completed"
@@ -15,15 +12,12 @@ class Anime < ApplicationRecord
 
   # Validations
   validates :title, presence: true
-  validate :image_file_presence
-  validate :image_file_size
+  # Prevent saving if Kitsu doesn't have an image for this title
+  validate :kitsu_cover_presence
 
-  # Callbacks
-  before_save :encode_image, if: -> { image_file.present? }
-  # Auto-fetch cover from Kitsu if no image is uploaded (only on creation)
-  before_validation :fetch_kitsu_cover, on: :create
+  # Auto-fetch cover from Kitsu on creation (before validation so it's ready for the check)
+  before_validation :fetch_kitsu_cover, if: -> { kitsu_image_url.blank? }
 
-  # Helper Methods
   def airing_status_label
     airing_status == "airing" ? "Airing" : "Completed"
   end
@@ -46,31 +40,17 @@ class Anime < ApplicationRecord
 
   private
 
-  # Fetch the image from Kitsu API if no file or Base64 data exists
+  # Fetch the image from Kitsu API based on the exact title
   def fetch_kitsu_cover
-    if image_file.blank? && image_data.blank? && kitsu_image_url.blank? && title.present?
+    if title.present?
       self.kitsu_image_url = KitsuService.fetch_cover(title)
     end
   end
 
-  # Encode uploaded image to Base64 for database storage
-  def encode_image
-    file = image_file
-    base64_string = Base64.strict_encode64(file.read)
-    self.image_data = "data:#{file.content_type};base64,#{base64_string}"
-  end
-
-  # Validate that we have an image from one of the three sources
-  def image_file_presence
-    if image_file.blank? && image_data.blank? && kitsu_image_url.blank?
-      errors.add(:image_file, "must be uploaded (or a Kitsu cover must be found)")
-    end
-  end
-
-  # Ensure uploaded files are under 1MB
-  def image_file_size
-    if image_file.present? && image_file.size > 1.megabyte
-      errors.add(:image_file, "must be less than 1MB")
+  # Validation to block the record if no image was found
+  def kitsu_cover_presence
+    if kitsu_image_url.blank?
+      errors.add(:title, "could not be found on Kitsu. Please check the spelling or ensure the anime exists on Kitsu.")
     end
   end
 end
