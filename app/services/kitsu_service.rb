@@ -1,3 +1,5 @@
+require 'cgi' # ADD THIS AT THE TOP
+
 require 'net/http'
 require 'json'
 
@@ -17,6 +19,16 @@ class KitsuService
       return fallback_data
     end
   end
+
+
+    def self.fetch_cover(title)
+    results = fetch_data("#{BASE_URL}/anime?filter[text]=#{CGI.escape(title)}&page[limit]=1")
+    results.first&.dig("images", "jpg", "image_url")
+  rescue StandardError => e
+    Rails.logger.error "Kitsu cover fetch failed: #{e.message}"
+    nil
+  end
+
 
   def self.top_airing_anime
     cached_data = Rails.cache.read("top_airing_kitsu")

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_10_02_202725) do
+ActiveRecord::Schema[8.0].define(version: 2026_11_29_161830) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -52,6 +52,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_10_02_202725) do
     t.text "description"
     t.text "image_data"
     t.string "airing_status", default: "completed", null: false
+    t.string "kitsu_image_url"
     t.index ["airing_status"], name: "index_animes_on_airing_status"
   end
 

@@ -37,7 +37,7 @@
   <!-- CENTER (Main Content) -->
   <main class="lg:col-span-6 min-w-0">
     
-    <!-- NEW: Dynamic Greeting -->
+    <!-- Dynamic Greeting -->
     <div class="text-center mb-4">
       <h2 class="text-lg font-bold text-gray-700 dark:text-gray-300">
         <span id="dynamic-greeting">Hello</span>, <%= Current.user ? Current.user.name : "Guest" %>! 👋
@@ -78,8 +78,11 @@
               </div>
 
               <div class="w-24 h-32 shrink-0 border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <!-- IMAGE LOGIC: Base64 -> Kitsu URL -> Fallback -->
                 <% if anime.image_data.present? %>
                   <%= image_tag anime.image_data, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
+                <% elsif anime.kitsu_image_url.present? %>
+                  <%= image_tag anime.kitsu_image_url, class: "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" %>
                 <% else %>
                   <div class="bg-gray-100 dark:bg-gray-700 w-full h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-500">
                     <span class="text-2xl mb-1">🖼️</span>
@@ -156,7 +159,6 @@
 
 <!-- Press '/' to focus search & Dynamic Greeting -->
 <script>
-  // Search Shortcut
   document.addEventListener('keydown', function(e) {
     if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
       e.preventDefault();
@@ -165,7 +167,6 @@
     }
   });
 
-  // NEW: Dynamic Greeting based on user's local time
   document.addEventListener('DOMContentLoaded', function() {
     const hour = new Date().getHours();
     const greetingElement = document.getElementById('dynamic-greeting');
