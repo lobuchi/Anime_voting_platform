@@ -57,13 +57,8 @@
         border-radius: 0 0 4px 4px;
         transition: top 0.2s ease;
       }
-      .skip-link:focus {
-        top: 0;
-      }
-      html.dark-mode .skip-link {
-        background: #fbbf24;
-        color: #111827;
-      }
+      .skip-link:focus { top: 0; }
+      html.dark-mode .skip-link { background: #fbbf24; color: #111827; }
 
       /* Page Fade-In Animation */
       @keyframes fadeIn {
@@ -314,6 +309,17 @@
 
         document.addEventListener("DOMContentLoaded", init);
         document.addEventListener("turbo:load", init);
+
+        // NEW: Dynamic Tab Title (Don't Leave Me)
+        let originalTitle = document.title;
+        document.addEventListener("visibilitychange", function() {
+          if (document.visibilityState === "hidden") {
+            document.title = "Wait, don't go! 😢";
+          } else {
+            document.title = originalTitle;
+          }
+        });
+
       })();
     </script>
 
