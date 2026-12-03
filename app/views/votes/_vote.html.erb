@@ -1,14 +1,15 @@
-<%= link_to vote.anime, class: "flex items-center gap-4 p-3 border border-gray-200 hover:border-black transition-colors" do %>
-  <div class="w-12 h-16 shrink-0 border border-gray-100 overflow-hidden">
-    <% if vote.anime.image_data.present? %>
-      <%= image_tag vote.anime.image_data, class: "w-full h-full object-cover" %>
+<%= link_to vote.anime, class: "flex items-center gap-4 p-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-black dark:text-white hover:border-black dark:hover:border-gray-400 hover:shadow-md transition-all duration-200 rounded" do %>
+  <div class="w-12 h-16 shrink-0 border border-gray-100 dark:border-gray-700 overflow-hidden rounded">
+    <!-- FIXED: Use kitsu_image_url instead of image_data -->
+    <% if vote.anime.kitsu_image_url.present? %>
+      <%= image_tag vote.anime.kitsu_image_url, loading: "lazy", class: "w-full h-full object-cover", referrerpolicy: "no-referrer" %>
     <% else %>
-      <div class="bg-gray-100 w-full h-full"></div>
+      <div class="bg-gray-100 dark:bg-gray-700 w-full h-full flex items-center justify-center text-xs text-gray-400">?</div>
     <% end %>
   </div>
   <div class="flex-grow">
-    <div class="font-bold"><%= vote.anime.title %></div>
-    <div class="text-xs text-gray-500"><%= time_ago_in_words(vote.created_at) %> ago</div>
+    <div class="font-bold group-hover:underline"><%= vote.anime.title %></div>
+    <div class="text-xs text-gray-500 mt-1"><%= time_ago_in_words(vote.created_at) %> ago</div>
   </div>
   <div class="<%= vote.value.positive? ? 'text-green-600' : 'text-red-600' %> font-bold">
     <%= vote.value.positive? ? "+1" : "-1" %>
