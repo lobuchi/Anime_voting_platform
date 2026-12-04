@@ -271,11 +271,22 @@
           }
         });
 
+        // Keyboard Shortcuts
         document.addEventListener("keydown", function(e) {
-          if (e.key === "d" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          // Don't trigger shortcuts if the user is typing in a form
+          if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+
+          // Press 'd' to toggle dark mode
+          if (e.key === "d") {
             e.preventDefault();
             const themeBtn = document.getElementById("theme-toggle");
             if (themeBtn) themeBtn.click();
+          }
+
+          // Press 'r' to go to a random anime
+          if (e.key === "r") {
+            e.preventDefault();
+            window.location.href = "/random";
           }
         });
 
@@ -310,7 +321,7 @@
         document.addEventListener("DOMContentLoaded", init);
         document.addEventListener("turbo:load", init);
 
-        // NEW: Dynamic Tab Title (Don't Leave Me)
+        // Dynamic Tab Title (Don't Leave Me)
         let originalTitle = document.title;
         document.addEventListener("visibilitychange", function() {
           if (document.visibilityState === "hidden") {
