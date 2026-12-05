@@ -4,7 +4,6 @@
     
     <!-- IMAGE LOGIC: Kitsu URL only -->
     <% if @anime.kitsu_image_url.present? %>
-      <!-- NO LAZY LOADING HERE (Hero image) -->
       <%= image_tag @anime.kitsu_image_url, 
             style: "width: 100%; border: 1px solid #e5e7eb; cursor: zoom-in; transition: transform 0.2s;", 
             onclick: "openLightbox(this.src)", 
@@ -150,7 +149,8 @@
       <% if Current.user %>
         <!-- Character Counter form setup -->
         <%= form_with(model: [@anime, Comment.new], html: { style: "margin-bottom: 2rem; display: flex; flex-direction: column; width: 100%;" }) do |f| %>
-          <%= f.text_area :content, id: "comment-input", rows: 3, style: "width: 100%; border: 1px solid #d1d5db; padding: 0.75rem; margin-bottom: 0.5rem; box-sizing: border-box; border-radius: 4px;", placeholder: "Share your thoughts..." %>
+          <!-- ADDED oninput to auto-grow the textarea -->
+          <%= f.text_area :content, id: "comment-input", rows: 3, oninput: "this.style.height = ''; this.style.height = this.scrollHeight + 'px'", style: "width: 100%; border: 1px solid #d1d5db; padding: 0.75rem; margin-bottom: 0.5rem; box-sizing: border-box; border-radius: 4px; resize: none; overflow: hidden;", placeholder: "Share your thoughts..." %>
           
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
             <span id="char-count" style="font-size: 0.75rem; color: #9ca3af; font-weight: 600;">0 characters</span>
@@ -168,7 +168,6 @@
               <div style="display: flex; align-items: center; gap: 8px;">
                 <div style="width: 24px; height: 24px; border-radius: 50%; overflow: hidden; background: #e5e7eb; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #374151;">
                   <% if comment.user.avatar_data.present? %>
-                    <!-- ADDED LAZY LOADING TO AVATARS -->
                     <%= image_tag comment.user.avatar_data, loading: "lazy", style: "width: 100%; height: 100%; object-fit: cover;" %>
                   <% else %>
                     <%= comment.user.initial %>
