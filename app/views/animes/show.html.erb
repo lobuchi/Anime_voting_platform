@@ -247,7 +247,11 @@
     const lb = document.getElementById('lightbox');
     lb.style.display = 'none';
     document.body.style.overflow = 'auto';
+  
   }
+
+    document.addEventListener('keydown', function(e) { if (e.key === "Escape") closeLightbox(); });
+
 
   function copyCommentLink(id, btn) {
     const url = window.location.origin + window.location.pathname + "#comment-" + id;
