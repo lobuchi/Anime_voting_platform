@@ -111,7 +111,8 @@
 
                 </div>
                 <div class="mt-2 flex items-center gap-2 flex-wrap">
-                  <div class="text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 inline-block px-3 py-1">⭐ <strong><%= anime.score || 0 %></strong></div>
+                  <!-- FORMATTED SCORE -->
+                  <div class="text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 inline-block px-3 py-1">⭐ <strong><%= number_with_precision(anime.score || 0, precision: 1) %></strong></div>
                   <div class="text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 inline-block px-3 py-1">💬 <strong><%= anime.comments.count %></strong></div>
                 </div>
               </div>
