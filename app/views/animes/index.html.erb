@@ -51,13 +51,12 @@
 
     <div class="flex gap-2 mb-6">
       <%= form_with url: animes_path, method: :get, class: "flex-grow flex gap-2" do |f| %>
-        <!-- ADDED autocapitalize, autocorrect, spellcheck to fix mobile search -->
         <%= f.text_field :q, id: "search-input", value: params[:q], placeholder: "Find your next anime... (Press / to focus)", autocomplete: "off", autocapitalize: "none", autocorrect: "off", spellcheck: "false", autofocus: true, class: "flex-grow border border-gray-300 p-3 focus:outline-none focus:border-black dark:bg-gray-800 dark:text-white dark:border-gray-600" %>
         <%= f.submit "Search", class: "border border-black dark:border-white px-6 py-3 font-bold cursor-pointer hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all" %>
       <% end %>
       
-      <!-- Random Button -->
-      <%= link_to "🎲", random_anime_path, title: "Random Anime", class: "border border-gray-300 dark:border-gray-600 px-4 py-3 font-bold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center justify-center text-xl" %>
+      <!-- Random Button (ADDED hover:animate-spin HERE) -->
+      <%= link_to "🎲", random_anime_path, title: "Random Anime", class: "border border-gray-300 dark:border-gray-600 px-4 py-3 font-bold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center justify-center text-xl hover:animate-spin" %>
     </div>
 
     <% if @animes.any? %>
