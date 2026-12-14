@@ -110,6 +110,11 @@
         </a>
       </div>
 
+      <!-- NEW: Last Updated Timestamp -->
+      <p style="font-size: 0.75rem; color: #9ca3af; margin-top: -0.5rem; cursor: help;" title="<%= @anime.updated_at.strftime("%B %d, %Y at %I:%M %p") %>">
+        Last updated <%= time_ago_in_words(@anime.updated_at) %> ago
+      </p>
+
       <!-- Read More Description Section with Reading Time & TTS -->
       <% if @anime.description.present? %>
         <div>
@@ -150,7 +155,7 @@
       <% if Current.user %>
         <!-- Character Counter form setup -->
         <%= form_with(model: [@anime, Comment.new], html: { style: "margin-bottom: 2rem; display: flex; flex-direction: column; width: 100%;" }) do |f| %>
-          <!-- ADDED oninput to auto-grow the textarea -->
+          <!-- Auto-grow the textarea -->
           <%= f.text_area :content, id: "comment-input", rows: 3, oninput: "this.style.height = ''; this.style.height = this.scrollHeight + 'px'", style: "width: 100%; border: 1px solid #d1d5db; padding: 0.75rem; margin-bottom: 0.5rem; box-sizing: border-box; border-radius: 4px; resize: none; overflow: hidden;", placeholder: "Share your thoughts..." %>
           
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
@@ -169,7 +174,6 @@
               <div style="display: flex; align-items: center; gap: 8px;">
                 <div style="width: 24px; height: 24px; border-radius: 50%; overflow: hidden; background: #e5e7eb; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #374151;">
                   <% if comment.user.avatar_data.present? %>
-                    <!-- ADDED LAZY LOADING TO AVATARS -->
                     <%= image_tag comment.user.avatar_data, loading: "lazy", style: "width: 100%; height: 100%; object-fit: cover;" %>
                   <% else %>
                     <%= comment.user.initial %>
@@ -182,7 +186,7 @@
               </div>
               
               <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <!-- NEW: Exact Date Tooltip on Hover -->
+                <!-- Exact Date Tooltip on Hover -->
                 <span style="font-size: 0.75rem; color: #9ca3af; cursor: help;" title="<%= comment.created_at.strftime("%B %d, %Y at %I:%M %p") %>">
                   <%= time_ago_in_words(comment.created_at) %> ago
                 </span>
@@ -316,7 +320,6 @@
         const step = target > 0 ? 1 : -1;
         const timer = setInterval(() => {
           current += step;
-          // ADDED .toFixed(1) SO IT COUNTS UP LIKE 1.0, 2.0
           scoreEl.innerText = current.toFixed(1);
           if (current === target) clearInterval(timer);
         }, 1000 / Math.abs(target));
