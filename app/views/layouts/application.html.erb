@@ -118,7 +118,7 @@
          Main content & Flash
          ========================= */
       .main-container { max-width: 1200px; margin: 40px auto 0; padding: 0 16px; }
-      .flash-message { margin-bottom: 16px; padding: 16px; border: 1px solid #d1d5db; font-size: 14px; }
+      .flash-message { margin-bottom: 16px; padding: 16px; border: 1px solid #d1d5db; font-size: 14px; cursor: pointer; }
       html.dark-mode .flash-message { border-color: #4b5563; }
       .flash-alert { font-weight: bold; }
 
@@ -269,21 +269,26 @@
           if (scrollBtn) {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
+
+          // NEW: Click flash message to dismiss
+          const flash = e.target.closest(".flash-message");
+          if (flash) {
+            flash.style.transition = "opacity 0.3s ease";
+            flash.style.opacity = "0";
+            setTimeout(() => flash.remove(), 300);
+          }
         });
 
         // Keyboard Shortcuts
         document.addEventListener("keydown", function(e) {
-          // Don't trigger shortcuts if the user is typing in a form
           if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
 
-          // Press 'd' to toggle dark mode
           if (e.key === "d") {
             e.preventDefault();
             const themeBtn = document.getElementById("theme-toggle");
             if (themeBtn) themeBtn.click();
           }
 
-          // Press 'r' to go to a random anime
           if (e.key === "r") {
             e.preventDefault();
             window.location.href = "/random";
@@ -312,10 +317,22 @@
           updateProgressBar();
         }, { passive: true });
 
+        // NEW: Auto-dismiss flash messages after 4 seconds
+        function autoDismissFlash() {
+          document.querySelectorAll(".flash-message").forEach(function (flash) {
+            setTimeout(function () {
+              flash.style.transition = "opacity 0.5s ease";
+              flash.style.opacity = "0";
+              setTimeout(() => flash.remove(), 500);
+            }, 4000);
+          });
+        }
+
         function init() {
           applySavedTheme();
           updateScrollButton();
           updateProgressBar();
+          autoDismissFlash();
         }
 
         document.addEventListener("DOMContentLoaded", init);
