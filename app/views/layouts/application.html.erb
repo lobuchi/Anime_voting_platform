@@ -96,7 +96,13 @@
          Navigation
          ========================= */
       .navbar {
-        border-bottom: 1px solid #e5e7eb; background: #ffffff; transition: background-color 0.2s ease, border-color 0.2s ease;
+        border-bottom: 1px solid #e5e7eb;
+        background: #ffffff;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+        /* NEW: Sticky Navbar */
+        position: sticky;
+        top: 0;
+        z-index: 100;
       }
       html.dark-mode .navbar { border-bottom-color: #374151; background: #111827; }
       
@@ -270,7 +276,6 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
 
-          // NEW: Click flash message to dismiss
           const flash = e.target.closest(".flash-message");
           if (flash) {
             flash.style.transition = "opacity 0.3s ease";
@@ -317,7 +322,6 @@
           updateProgressBar();
         }, { passive: true });
 
-        // NEW: Auto-dismiss flash messages after 4 seconds
         function autoDismissFlash() {
           document.querySelectorAll(".flash-message").forEach(function (flash) {
             setTimeout(function () {
@@ -338,7 +342,7 @@
         document.addEventListener("DOMContentLoaded", init);
         document.addEventListener("turbo:load", init);
 
-        // Dynamic Tab Title (Don't Leave Me)
+        // Dynamic Tab Title
         let originalTitle = document.title;
         document.addEventListener("visibilitychange", function() {
           if (document.visibilityState === "hidden") {
