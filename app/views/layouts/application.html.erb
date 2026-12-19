@@ -99,7 +99,6 @@
         border-bottom: 1px solid #e5e7eb;
         background: #ffffff;
         transition: background-color 0.2s ease, border-color 0.2s ease;
-        /* NEW: Sticky Navbar */
         position: sticky;
         top: 0;
         z-index: 100;
@@ -184,10 +183,12 @@
     <!-- Navigation -->
     <nav class="navbar">
       <div class="navbar-container">
-        <%= link_to "Anime Tracker", root_path, class: "site-title" %>
+        <!-- NEW: Active state on title -->
+        <%= link_to "Anime Tracker", root_path, class: "site-title #{'underline' if request.path == root_path}" %>
         <div class="nav-links">
           <% if Current.user %>
-            <%= link_to "Add Anime", new_anime_path %>
+            <!-- NEW: Active state on Add Anime -->
+            <%= link_to "Add Anime", new_anime_path, class: "#{'underline font-semibold' if request.path == new_anime_path}" %>
             
             <!-- User Avatar & Admin Badge -->
             <%= link_to Current.user, style: "display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;" do %>
@@ -284,7 +285,6 @@
           }
         });
 
-        // Keyboard Shortcuts
         document.addEventListener("keydown", function(e) {
           if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
 
@@ -342,7 +342,6 @@
         document.addEventListener("DOMContentLoaded", init);
         document.addEventListener("turbo:load", init);
 
-        // Dynamic Tab Title
         let originalTitle = document.title;
         document.addEventListener("visibilitychange", function() {
           if (document.visibilityState === "hidden") {
@@ -355,7 +354,6 @@
       })();
     </script>
 
-    <!-- Console Easter Egg -->
     <script>console.log("%c👋 Hi there! Looking under the hood? Let's connect: https://linkedin.com/in/lohit-uchil", "color: #3b82f6; font-size: 16px; font-weight: bold; padding: 10px;");</script>
 
   </body>
