@@ -4,8 +4,8 @@
     
     <!-- IMAGE LOGIC: Kitsu URL only -->
     <% if @anime.kitsu_image_url.present? %>
-      <!-- NO LAZY LOADING HERE (Hero image) -->
       <%= image_tag @anime.kitsu_image_url, 
+            alt: @anime.title,
             style: "width: 100%; border: 1px solid #e5e7eb; cursor: zoom-in; transition: transform 0.2s;", 
             onclick: "openLightbox(this.src)", 
             onmouseover: "this.style.transform='scale(1.02)'", 
@@ -17,7 +17,6 @@
 
     <div style="padding-top: 1rem; border-top: 1px solid #e5e7eb;">
       <h3 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 0.5rem; margin-top: 0;">Current Score</h3>
-      <!-- FORMATTED SCORE & ANIMATED COUNTER -->
       <div id="animated-score" data-target="<%= @anime.score || 0 %>" style="font-size: 1.5rem; font-weight: 700; color: #111827;"><%= number_with_precision(@anime.score || 0, precision: 1) %></div>
     </div>
 
@@ -110,7 +109,7 @@
         </a>
       </div>
 
-      <!-- NEW: Last Updated Timestamp -->
+      <!-- Last Updated Timestamp -->
       <p style="font-size: 0.75rem; color: #9ca3af; margin-top: -0.5rem; cursor: help;" title="<%= @anime.updated_at.strftime("%B %d, %Y at %I:%M %p") %>">
         Last updated <%= time_ago_in_words(@anime.updated_at) %> ago
       </p>
@@ -153,9 +152,7 @@
       <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; margin-top: 0;">Comments</h2>
 
       <% if Current.user %>
-        <!-- Character Counter form setup -->
         <%= form_with(model: [@anime, Comment.new], html: { style: "margin-bottom: 2rem; display: flex; flex-direction: column; width: 100%;" }) do |f| %>
-          <!-- Auto-grow the textarea -->
           <%= f.text_area :content, id: "comment-input", rows: 3, oninput: "this.style.height = ''; this.style.height = this.scrollHeight + 'px'", style: "width: 100%; border: 1px solid #d1d5db; padding: 0.75rem; margin-bottom: 0.5rem; box-sizing: border-box; border-radius: 4px; resize: none; overflow: hidden;", placeholder: "Share your thoughts..." %>
           
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
@@ -174,7 +171,7 @@
               <div style="display: flex; align-items: center; gap: 8px;">
                 <div style="width: 24px; height: 24px; border-radius: 50%; overflow: hidden; background: #e5e7eb; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #374151;">
                   <% if comment.user.avatar_data.present? %>
-                    <%= image_tag comment.user.avatar_data, loading: "lazy", style: "width: 100%; height: 100%; object-fit: cover;" %>
+                    <%= image_tag comment.user.avatar_data, loading: "lazy", alt: comment.user.name, style: "width: 100%; height: 100%; object-fit: cover;" %>
                   <% else %>
                     <%= comment.user.initial %>
                   <% end %>
@@ -186,7 +183,6 @@
               </div>
               
               <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <!-- Exact Date Tooltip on Hover -->
                 <span style="font-size: 0.75rem; color: #9ca3af; cursor: help;" title="<%= comment.created_at.strftime("%B %d, %Y at %I:%M %p") %>">
                   <%= time_ago_in_words(comment.created_at) %> ago
                 </span>
@@ -206,6 +202,11 @@
           <p style="color: #9ca3af; font-size: 0.875rem; margin: 0;">No comments yet. Be the first to share your thoughts!</p>
         <% end %>
       </div>
+    </div>
+
+    <!-- NEW: Back to Catalog Link -->
+    <div style="border-top: 1px solid #e5e7eb; padding-top: 1.5rem; text-align: center;">
+      <%= link_to "← Back to all anime", animes_path, style: "color: #6b7280; text-decoration: none; font-size: 0.875rem; font-weight: 600;" %>
     </div>
   </div>
 </div>
@@ -258,7 +259,6 @@
     document.body.style.overflow = 'auto';
   }
 
-  // Press 'Esc' to close Lightbox
   document.addEventListener('keydown', function(e) { if (e.key === "Escape") closeLightbox(); });
 
   function copyCommentLink(id, btn) {
@@ -326,7 +326,6 @@
       }
     }
 
-    // Live Character Counter Logic
     const commentInput = document.getElementById('comment-input');
     const charCount = document.getElementById('char-count');
     if (commentInput && charCount) {
@@ -334,9 +333,9 @@
         const count = this.value.length;
         charCount.textContent = `${count} character${count !== 1 ? 's' : ''}`;
         if (count > 0) {
-          charCount.style.color = '#3b82f6'; // Blue when typing
+          charCount.style.color = '#3b82f6';
         } else {
-          charCount.style.color = '#9ca3af'; // Gray when empty
+          charCount.style.color = '#9ca3af';
         }
       });
     }
