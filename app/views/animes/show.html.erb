@@ -18,7 +18,7 @@
     <div style="padding-top: 1rem; border-top: 1px solid #e5e7eb;">
       <h3 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 0.5rem; margin-top: 0;">Current Score</h3>
       <div id="animated-score" data-target="<%= @anime.score || 0 %>" style="font-size: 1.5rem; font-weight: 700; color: #111827;"><%= number_with_precision(@anime.score || 0, precision: 1) %></div>
-      <!-- NEW: Vote count under the score -->
+      <!-- Vote count under the score -->
       <p style="font-size: 0.75rem; color: #9ca3af; margin: 0.25rem 0 0 0;">
         from <%= pluralize(@anime.votes.count, "vote") %>
       </p>
@@ -157,7 +157,8 @@
 
       <% if Current.user %>
         <%= form_with(model: [@anime, Comment.new], html: { style: "margin-bottom: 2rem; display: flex; flex-direction: column; width: 100%;" }) do |f| %>
-          <%= f.text_area :content, id: "comment-input", rows: 3, oninput: "this.style.height = ''; this.style.height = this.scrollHeight + 'px'", style: "width: 100%; border: 1px solid #d1d5db; padding: 0.75rem; margin-bottom: 0.5rem; box-sizing: border-box; border-radius: 4px; resize: none; overflow: hidden;", placeholder: "Share your thoughts..." %>
+          <!-- ADDED required: true HERE -->
+          <%= f.text_area :content, id: "comment-input", required: true, rows: 3, oninput: "this.style.height = ''; this.style.height = this.scrollHeight + 'px'", style: "width: 100%; border: 1px solid #d1d5db; padding: 0.75rem; margin-bottom: 0.5rem; box-sizing: border-box; border-radius: 4px; resize: none; overflow: hidden;", placeholder: "Share your thoughts..." %>
           
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
             <span id="char-count" style="font-size: 0.75rem; color: #9ca3af; font-weight: 600;">0 characters</span>
