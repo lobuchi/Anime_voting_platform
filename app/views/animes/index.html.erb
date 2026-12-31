@@ -3,7 +3,7 @@
 <!-- Standard 12-column grid: Left (3), Center (6), Right (3) -->
 <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start px-4">
   
-  <!-- LEFT SIDEBAR (Top Airing from Kitsu) - MADE STICKY -->
+  <!-- LEFT SIDEBAR (Top Airing from Kitsu) -->
   <aside class="hidden lg:block lg:col-span-3 space-y-6 sticky top-6">
     <div class="border border-gray-200 dark:border-gray-700 p-5 rounded bg-white dark:bg-gray-800">
       <h3 class="font-bold text-sm uppercase tracking-wider text-gray-500 mb-4">Top Airing</h3>
@@ -18,7 +18,8 @@
               </div>
               <div class="flex-grow overflow-hidden flex justify-between items-start gap-1">
                 <div class="overflow-hidden">
-                  <div class="text-sm font-bold leading-tight truncate group-hover:underline"><%= anime["title_english"] || anime["title"] %></div>
+                  <!-- Tooltip on hover for truncated titles -->
+                  <div class="text-sm font-bold leading-tight truncate group-hover:underline" title="<%= anime["title_english"] || anime["title"] %>"><%= anime["title_english"] || anime["title"] %></div>
                   <div class="text-xs text-gray-500 mt-1">
                     <%= anime["type"] %> • Currently Airing
                   </div>
@@ -55,7 +56,7 @@
         <%= f.submit "Search", class: "border border-black dark:border-white px-6 py-3 font-bold cursor-pointer hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black transition-all" %>
       <% end %>
 
-      <!-- NEW: Clear Button (only shows when searching) -->
+      <!-- Clear Button -->
       <% if params[:q].present? %>
         <%= link_to "✕", animes_path, title: "Clear search", class: "border border-gray-300 dark:border-gray-600 px-4 py-3 font-bold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center justify-center text-lg text-gray-600 dark:text-gray-300" %>
       <% end %>
@@ -64,7 +65,7 @@
       <%= link_to "🎲", random_anime_path, title: "Random Anime", class: "border border-gray-300 dark:border-gray-600 px-4 py-3 font-bold bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center justify-center text-xl hover:animate-spin" %>
     </div>
 
-    <!-- NEW: Active Search Indicator -->
+    <!-- Active Search Indicator -->
     <% if params[:q].present? %>
       <p class="text-center text-sm text-gray-500 mb-4">
         Showing results for <strong class="text-black dark:text-white">"<%= params[:q] %>"</strong>
@@ -104,8 +105,8 @@
               <div class="flex-grow">
                 <div class="flex items-center gap-2">
                   
-                  <!-- Highlight search term -->
-                  <h2 class="text-xl font-bold group-hover:underline">
+                  <!-- Highlight search term + title tooltip -->
+                  <h2 class="text-xl font-bold group-hover:underline" title="<%= anime.title %>">
                     <% if params[:q].present? %>
                       <%= highlight(anime.title, params[:q]) %>
                     <% else %>
@@ -143,7 +144,7 @@
     <% end %>
   </main>
 
-  <!-- RIGHT SIDEBAR (Upcoming Only) - MADE STICKY -->
+  <!-- RIGHT SIDEBAR (Upcoming Only) -->
   <aside class="hidden lg:block lg:col-span-3 space-y-6 sticky top-6">
     <div class="border border-gray-200 dark:border-gray-700 p-5 rounded bg-white dark:bg-gray-800">
       <h3 class="font-bold text-sm uppercase tracking-wider text-gray-500 mb-4">Upcoming</h3>
@@ -158,7 +159,8 @@
               </div>
               <div class="flex-grow overflow-hidden flex justify-between items-start gap-1">
                 <div class="overflow-hidden">
-                  <div class="text-sm font-bold leading-tight truncate group-hover:underline"><%= anime["title_english"] || anime["title"] %></div>
+                  <!-- Tooltip on hover for truncated titles -->
+                  <div class="text-sm font-bold leading-tight truncate group-hover:underline" title="<%= anime["title_english"] || anime["title"] %>"><%= anime["title_english"] || anime["title"] %></div>
                   <div class="text-xs text-gray-500 mt-1">
                     <%= anime["type"] %> • <%= anime["aired"]["from"] ? Date.parse(anime["aired"]["from"]).strftime("%b %Y") : "TBA" %>
                   </div>
