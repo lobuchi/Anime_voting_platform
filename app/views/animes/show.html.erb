@@ -73,10 +73,11 @@
       <% end %>
     </div>
 
-    <!-- Delete option for Admin -->
+    <!-- Admin Actions (NEW: Edit link added) -->
     <% if Current.user&.admin? %>
-      <div style="padding-top: 2rem; text-align: center; border-top: 1px solid #e5e7eb; font-size: 0.875rem;">
-        <%= button_to "Delete Anime (Admin)", anime_path(@anime), method: :delete, data: { turbo_confirm: "Are you sure?", disable_with: "Deleting..." }, style: "background: none; border: none; color: #dc2626; text-decoration: underline; cursor: pointer; padding: 0;" %>
+      <div style="padding-top: 2rem; text-align: center; border-top: 1px solid #e5e7eb; font-size: 0.875rem; display: flex; justify-content: center; gap: 1.5rem;">
+        <%= link_to "Edit Anime", edit_anime_path(@anime), style: "color: #2563eb; text-decoration: underline; font-weight: 600;" %>
+        <%= button_to "Delete Anime", anime_path(@anime), method: :delete, data: { turbo_confirm: "Are you sure?", disable_with: "Deleting..." }, style: "background: none; border: none; color: #dc2626; text-decoration: underline; cursor: pointer; padding: 0; font-size: 0.875rem;" %>
       </div>
     <% end %>
   </div>
